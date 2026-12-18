@@ -58,6 +58,7 @@ ufw --force enable
 
 echo "== 7. Schedule the health check"
 cp config/health.cron /etc/cron.d/webapp-health
+systemctl enable --now cron
 
 echo "== 8. Test the app"
 curl -fsS --retry 5 --retry-delay 1 http://localhost/health
