@@ -48,6 +48,13 @@ echo "== 5. Disable SSH passwords"
 cp config/sshd.conf /etc/ssh/sshd_config.d/00-webapp.conf
 systemctl restart ssh
 
-echo "== 6. Test the app"
+echo "== 6. Set up the firewall"
+ufw default deny incoming
+ufw allow 22/tcp    # SSH
+ufw allow 80/tcp    # HTTP
+ufw allow 443/tcp   # HTTPS
+ufw --force enable
+
+echo "== 7. Test the app"
 curl -fsS --retry 5 --retry-delay 1 http://localhost/health
 echo "Setup is complete."
