@@ -1,0 +1,2 @@
+# Run the health check every 5 minutes
+*/5 * * * * webapp /opt/webapp/scripts/health_check.sh > /dev/null
