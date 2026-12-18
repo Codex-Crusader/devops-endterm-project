@@ -82,7 +82,7 @@ flowchart TD
 ### Git branches
 
 ```mermaid
-flowchart LR
+flowchart TD
     M1[main: app and nginx] --> S[feature/security]
     M1 --> H[feature/health-check]
     S -- pull request 1 --> M2[main]
