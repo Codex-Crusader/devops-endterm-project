@@ -44,6 +44,8 @@ You need a fresh Ubuntu 24.04 or 26.04 VM and a user with sudo.
    sudo bash setup.sh
    ```
 
+   If you see "Could not get lock", a different program is installing packages. Wait one minute, then run the script again.
+
 3. On your computer, test the app.
 
    ```
