@@ -22,3 +22,9 @@ cp -R app config /opt/webapp/
 chown -R root:webapp /opt/webapp
 chown -R webapp:webapp /opt/webapp/logs
 chmod -R u=rwX,g=rX,o= /opt/webapp
+
+echo "== 3. Start the app"
+cp config/webapp.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable webapp
+systemctl restart webapp
