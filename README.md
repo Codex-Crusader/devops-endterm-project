@@ -23,7 +23,8 @@ Browser --> Firewall (22, 80, 443) --> nginx (port 80) --> app (127.0.0.1:8000)
 - `app/app.py`: the web app. It has the pages `/` and `/health`.
 - `config/`: settings for the app, systemd, nginx, SSH, and cron.
 - `scripts/health_check.sh`: checks disk, memory, CPU, and the app.
-- `docs/`: troubleshooting and merge conflict notes.
+- `demo.sh`: starts the podman container and shows that each part works.
+- `docs/`: troubleshooting notes, the report, and [answers for the professor](docs/for_the_professor.md).
 
 ## Setup
 
