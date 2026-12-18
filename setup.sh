@@ -9,6 +9,13 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
+# This script disables SSH passwords. Without a key, you lose access to the server.
+login_home=$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6)
+if [ ! -s "$login_home/.ssh/authorized_keys" ]; then
+    echo "ERROR: No SSH key found. Run ssh-copy-id from your computer first."
+    exit 1
+fi
+
 echo "== 1. Install packages"
 apt-get update
 apt-get install -y python3 nginx ufw openssh-server cron curl dnsutils iputils-ping iproute2 procps
@@ -36,6 +43,11 @@ rm -f /etc/nginx/sites-enabled/default
 nginx -t
 systemctl restart nginx
 
-echo "== 5. Test the app"
+echo "== 5. Disable SSH passwords"
+# SSH uses the first value that it finds, so the file name starts with 00
+cp config/sshd.conf /etc/ssh/sshd_config.d/00-webapp.conf
+systemctl restart ssh
+
+echo "== 6. Test the app"
 curl -fsS --retry 5 --retry-delay 1 http://localhost/health
 echo "Setup is complete."
