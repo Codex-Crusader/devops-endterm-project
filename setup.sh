@@ -28,3 +28,14 @@ cp config/webapp.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable webapp
 systemctl restart webapp
+
+echo "== 4. Set up nginx"
+cp config/nginx.conf /etc/nginx/sites-available/webapp
+ln -sf /etc/nginx/sites-available/webapp /etc/nginx/sites-enabled/webapp
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+systemctl restart nginx
+
+echo "== 5. Test the app"
+curl -fsS --retry 5 --retry-delay 1 http://localhost/health
+echo "Setup is complete."
